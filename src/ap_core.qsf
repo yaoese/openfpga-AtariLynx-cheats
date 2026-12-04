@@ -760,6 +760,7 @@ set_global_assignment -name SYSTEMVERILOG_FILE rtl/audio/filters/dc_blocker.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/audio/filters/audio_mix.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/audio/filters/audio_filters.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/data_loader.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/cheat_manager.sv
 set_global_assignment -name VHDL_FILE rtl/timer_module.vhd
 set_global_assignment -name VHDL_FILE rtl/timer.vhd
 set_global_assignment -name VHDL_FILE rtl/SyncRamDual.vhd
@@ -794,6 +795,8 @@ set_global_assignment -name VHDL_FILE rtl/cpu.vhd
 set_global_assignment -name VHDL_FILE rtl/cart.vhd
 set_global_assignment -name VHDL_FILE rtl/bus_savestates.vhd
 set_global_assignment -name SYSTEMVERILOG_FILE core/core_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE core/video_mixer.sv
+set_global_assignment -name SYSTEMVERILOG_FILE core/rgb2grayscale.sv
 set_global_assignment -name QIP_FILE apf/apf.qip
 set_global_assignment -name QIP_FILE apf/mf_ddio_bidir_12.qip
 set_global_assignment -name VERILOG_FILE core/core_bridge_cmd.v

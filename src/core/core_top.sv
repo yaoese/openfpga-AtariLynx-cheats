@@ -488,6 +488,11 @@ end
 reg [31:0] run_settings  = 32'h0;
 logic [31:0] int_bridge_read_data;
 
+// Cheats: cheat_mode[0] = cheats on, cheat_mode[1] = use the per-cheat switches
+// (per-game menu), otherwise every code in the loaded file is active.
+reg [1:0]  cheat_mode = 0;
+reg [15:0] cheat_switches = 0;
+
 always_ff @(posedge clk_74a) begin
   reset_timer <= 0; //! Always default this to zero
 
@@ -495,7 +500,11 @@ always_ff @(posedge clk_74a) begin
     case (bridge_addr)
       32'hF0000000: begin /*         RESET ONLY          */ reset_timer <= 1; end //! Reset Core Command
       32'hF2000000: begin run_settings   <= bridge_wr_data;                   end //! Runtime settings
+      32'h00000300: begin cheat_mode     <= bridge_wr_data[1:0];              end //! Cheats
     endcase
+
+    // 0x400-0x43C: one switch per cheat (per-game menu)
+    if (bridge_addr[31:6] == 26'h10) cheat_switches[bridge_addr[5:2]] <= bridge_wr_data[0];
   end
 
   if(bridge_rd) begin
@@ -661,6 +670,55 @@ wire [15:0] Lynx_AUDIO_R;
 
 wire reset = (~reset_n_s | external_reset_s | cart_download);
 
+//! ------------------------------------------------------------------------
+//! Cheats (MiSTer lynx_cheats engine inside lynxTop)
+//! ------------------------------------------------------------------------
+// Cheat file loader. Matched by address (0x5xxxxxxx), not by data slot ID: at core boot APF
+// loads every slot without announcing each one, so an ID check misses the boot-time load.
+wire        cheat_wr;
+wire [27:0] cheat_addr;
+wire [7:0]  cheat_dout;
+
+data_loader #(
+  .ADDRESS_MASK_UPPER_4 ( 4'h5 )
+) cheat_loader (
+  .clk_74a              ( clk_74a               ),
+  .clk_memory           ( clk_sys               ),
+  .bridge_wr            ( bridge_wr             ),
+  .bridge_endian_little ( bridge_endian_little  ),
+  .bridge_addr          ( bridge_addr           ),
+  .bridge_wr_data       ( bridge_wr_data        ),
+  .write_en             ( cheat_wr              ),
+  .write_addr           ( cheat_addr            ),
+  .write_data           ( cheat_dout            )
+);
+
+wire [15:0] cheat_group_en = cheat_mode[1] ? cheat_switches : 16'hFFFF;
+wire [15:0] cheat_group_en_s;
+wire        cheats_enabled_s;
+synch_3 #(.WIDTH(17)) s_cheats ({cheat_group_en, cheat_mode[0]}, {cheat_group_en_s, cheats_enabled_s}, clk_sys);
+
+wire         gg_reset;
+wire [128:0] gg_code;
+
+// The engine forgets its codes on every core reset: replay them afterwards
+cheat_manager #(
+  .MAX_CODES  ( 64  ),
+  .RESET_WAIT ( 100 )
+) cheat_manager (
+  .clk          ( clk_sys          ),
+  .wr           ( cheat_wr         ),
+  .addr         ( cheat_addr       ),
+  .din          ( cheat_dout       ),
+  .clear        ( 1'b0             ),
+  .hold         ( reset            ),
+  .group_en     ( cheat_group_en_s ),
+  .gg_reset     ( gg_reset         ),
+  .gg_code      ( gg_code          ),
+  .stored_count (                  ),
+  .active_count (                  )
+);
+
 reg paused;
 always_ff @(posedge clk_sys) begin
    paused <= syncpaused || osnotify_inmenu; // no pause when rewind capture is on
@@ -777,10 +835,10 @@ LynxTop LynxTop (
   .rewind_on        (0),
   .rewind_active    (0),
    
-  .cheat_clear(0),
-  .cheats_enabled(0),
-  .cheat_on(0),
-  .cheat_in(0),
+  .cheat_clear(gg_reset),
+  .cheats_enabled(cheats_enabled_s),
+  .cheat_on(gg_code[128]),
+  .cheat_in(gg_code[127:0]),
   .cheats_active()
 );
 

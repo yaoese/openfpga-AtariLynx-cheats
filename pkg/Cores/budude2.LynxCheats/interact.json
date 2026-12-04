@@ -11,17 +11,34 @@
         "value": 1
       },
       {
+        "name": "Enable Cheats",
+        "id": 15,
+        "type": "check",
+        "enabled": true,
+        "persist": true,
+        "address": "0x00000300",
+        "writeonly": true,
+        "defaultval": 0,
+        "value": 1
+      },
+      {
         "name": "Orientation",
         "id": 1010,
         "type": "list",
         "enabled": true,
         "persist": true,
-        "address":    "0xF2000000",
-        "mask":       "0xFFFFE7FF",
+        "address": "0xF2000000",
+        "mask": "0xFFFFE7FF",
         "defaultval": 0,
         "options": [
-          { "name": "Horz",    "value": "0x0000" },
-          { "name": "Vert",    "value": "0x0800" }
+          {
+            "name": "Horz",
+            "value": "0x0000"
+          },
+          {
+            "name": "Vert",
+            "value": "0x0800"
+          }
         ]
       },
       {
@@ -30,10 +47,10 @@
         "type": "check",
         "persist": true,
         "enabled": true,
-        "address":    "0xF2000000",
-        "mask":       "0xFFFFFFFE",
+        "address": "0xF2000000",
+        "mask": "0xFFFFFFFE",
         "defaultval": "0x00000000",
-        "value":      "0x00000001"
+        "value": "0x00000001"
       },
       {
         "name": "FPS Overlay",
@@ -41,9 +58,9 @@
         "type": "check",
         "enabled": true,
         "persist": true,
-        "address":    "0xF2000000",
-        "mask":       "0xFFFFFFFD",
-        "value":      "0x00000002"
+        "address": "0xF2000000",
+        "mask": "0xFFFFFFFD",
+        "value": "0x00000002"
       },
       {
         "name": "Enable FF",
@@ -51,10 +68,10 @@
         "type": "check",
         "enabled": true,
         "persist": true,
-        "address":    "0xF2000000",
+        "address": "0xF2000000",
         "defaultval": 0,
-        "mask":       "0xFFFFFFF7",
-        "value":      "0x00000008"
+        "mask": "0xFFFFFFF7",
+        "value": "0x00000008"
       },
       {
         "name": "Enable FF Sound",
@@ -62,9 +79,9 @@
         "type": "check",
         "enabled": true,
         "persist": true,
-        "address":    "0xF2000000",
-        "mask":       "0xFFFFFFFB",
-        "value":      "0x00000004"
+        "address": "0xF2000000",
+        "mask": "0xFFFFFFFB",
+        "value": "0x00000004"
       },
       {
         "name": "Speed Select",
@@ -72,14 +89,26 @@
         "type": "list",
         "enabled": true,
         "persist": true,
-        "address":    "0xF2000000",
-        "mask":       "0xFFFFFF9F",
+        "address": "0xF2000000",
+        "mask": "0xFFFFFF9F",
         "defaultval": 0,
         "options": [
-          { "name": "400%", "value": "0x00" },
-          { "name": "133%", "value": "0x20" },
-          { "name": "160%", "value": "0x40" },
-          { "name": "200%", "value": "0x60" }
+          {
+            "name": "400%",
+            "value": "0x00"
+          },
+          {
+            "name": "133%",
+            "value": "0x20"
+          },
+          {
+            "name": "160%",
+            "value": "0x40"
+          },
+          {
+            "name": "200%",
+            "value": "0x60"
+          }
         ]
       },
       {
@@ -88,10 +117,10 @@
         "type": "check",
         "enabled": true,
         "persist": true,
-        "address":    "0xF2000000",
+        "address": "0xF2000000",
         "defaultval": 0,
-        "mask":       "0xFFFFFFEF",
-        "value":      "0x00000010"
+        "mask": "0xFFFFFFEF",
+        "value": "0x00000010"
       },
       {
         "name": "Flickerblend",
@@ -99,13 +128,22 @@
         "type": "list",
         "enabled": true,
         "persist": true,
-        "address":    "0xF2000000",
-        "mask":       "0xFFFFFE7F",
+        "address": "0xF2000000",
+        "mask": "0xFFFFFE7F",
         "defaultval": 0,
         "options": [
-          { "name": "Off",      "value": "0x00" },
-          { "name": "2 Frames", "value": "0x80" },
-          { "name": "3 Frames", "value": "0x100" }
+          {
+            "name": "Off",
+            "value": "0x00"
+          },
+          {
+            "name": "2 Frames",
+            "value": "0x80"
+          },
+          {
+            "name": "3 Frames",
+            "value": "0x100"
+          }
         ]
       },
       {
@@ -114,10 +152,10 @@
         "type": "check",
         "enabled": true,
         "persist": true,
-        "address":    "0xF2000000",
+        "address": "0xF2000000",
         "defaultval": 0,
-        "mask":       "0xFFFFFDFF",
-        "value":      "0x00000200"
+        "mask": "0xFFFFFDFF",
+        "value": "0x00000200"
       },
       {
         "name": "240p",
@@ -125,10 +163,10 @@
         "type": "check",
         "enabled": true,
         "persist": true,
-        "address":    "0xF2000000",
+        "address": "0xF2000000",
         "defaultval": 0,
-        "mask":       "0xFFDFFFFF",
-        "value":      "0x00200000"
+        "mask": "0xFFDFFFFF",
+        "value": "0x00200000"
       }
     ],
     "messages": []
